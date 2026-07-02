@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRR Method Self-Audit — Level Up Creators</title>
+<style>
+  :root{
+    --navy:#1A2B45;
+    --orange:#E85D26;
+    --cream:#F5F0E8;
+    --white:#FFFFFF;
+    --steel:#5B8DB8;
+    --peach:#E8A882;
+    --paleblue:#DCE5F0;
+    --ink:#2c3a50;
+    --muted:#6b7789;
+    --line:#e2ddd2;
+    --green:#3f9d6d;
+    --amber:#d9922b;
+    --red:#c6503c;
+    --shadow:0 2px 10px rgba(26,43,69,.06);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:"Inter","Helvetica Neue",Arial,system-ui,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .top-bar{height:6px;background:var(--orange);width:100%}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px 80px}
+
+  /* HERO */
+  .hero{padding:44px 0 8px}
+  .eyebrow{color:var(--orange);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:0 0 12px}
+  h1{font-size:40px;line-height:1.08;font-weight:800;color:var(--navy);margin:0 0 14px;letter-spacing:-.02em}
+  .lede{font-size:18px;color:var(--ink);max-width:660px;margin:0 0 6px}
+  .sub{font-size:14px;color:var(--muted);font-style:italic;margin:14px 0 0}
+
+  /* LIVE SCORE PANEL */
+  .scorepanel{
+    background:var(--navy);color:var(--white);border-radius:16px;padding:26px 28px;margin:28px 0 10px;
+    box-shadow:0 8px 26px rgba(26,43,69,.18);
+  }
+  .scorepanel-top{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+  .bigscore{display:flex;flex-direction:column;align-items:center;min-width:132px}
+  .bigscore .num{font-size:58px;font-weight:800;line-height:1;letter-spacing:-.03em}
+  .bigscore .num small{font-size:22px;opacity:.7;font-weight:700}
+  .bigscore .tag{margin-top:8px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:4px 12px;border-radius:999px}
+  .bigscore .cap{font-size:11px;color:#b9c4d6;text-transform:uppercase;letter-spacing:.12em;margin-top:10px}
+  .minibars{flex:1;min-width:260px;display:flex;flex-direction:column;gap:9px}
+  .mrow{display:flex;align-items:center;gap:10px;font-size:13px}
+  .mrow .mlabel{width:120px;color:#d5ddea;flex-shrink:0}
+  .mtrack{flex:1;height:8px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden}
+  .mfill{height:100%;width:0;background:var(--orange);border-radius:999px;transition:width .5s ease}
+  .mrow .mval{width:40px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
+  /* SECTIONS */
+  section{margin-top:38px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .sec-eyebrow{color:var(--orange);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+  h2{font-size:26px;font-weight:800;color:var(--navy);margin:2px 0 4px;letter-spacing:-.01em}
+  .sec-note{color:var(--muted);font-size:14px;margin:0 0 18px;max-width:640px}
+
+  /* ANCHOR CARD */
+  .card{background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
+  .card-head{display:flex;align-items:flex-start;gap:14px;padding:20px 22px 6px}
+  .num-circle{width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .card-title{flex:1}
+  .card-title h3{margin:0;font-size:19px;font-weight:800;color:var(--navy)}
+  .req{font-size:12.5px;color:var(--muted);margin:3px 0 0}
+  .req code{background:var(--cream);border-radius:5px;padding:1px 6px;font-family:inherit;color:var(--ink)}
+  .card-score{text-align:right;flex-shrink:0}
+  .card-score .cs-num{font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+  .card-score .cs-tag{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:2px 9px;border-radius:999px;display:inline-block;margin-top:5px}
+
+  .criteria{padding:6px 22px 20px}
+  .crit{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+  .crit:first-child{border-top:none}
+  .crit-label{flex:1;font-size:14.5px;color:var(--ink)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex-shrink:0;background:var(--cream)}
+  .seg button{border:none;background:transparent;padding:7px 13px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit;transition:all .12s;letter-spacing:.02em}
+  .seg button + button{border-left:1px solid var(--line)}
+  .seg button:hover{background:#efe9dd}
+  .seg button.on-yes{background:var(--green);color:#fff}
+  .seg button.on-part{background:var(--amber);color:#fff}
+  .seg button.on-no{background:var(--red);color:#fff}
+
+  /* BOWTIE */
+  .bowtie-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .bt-col h4{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--orange);font-weight:800}
+  .bt-col .cap{font-size:12px;color:var(--muted);margin:0 0 10px}
+  .bt-pivot{grid-column:1 / -1}
+  .bt-item{background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:12px}
+  .bt-item .bt-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .bt-item .bt-name{font-weight:800;color:var(--navy);font-size:14.5px}
+  .bt-item .bt-desc{font-size:12.5px;color:var(--muted);margin:2px 0 10px}
+  .bt-item.pivot{background:var(--navy)}
+  .bt-item.pivot .bt-name{color:#fff}
+  .bt-item.pivot .bt-desc{color:#c3cdde}
+  .bt-item.pivot .seg{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+  .bt-item.pivot .seg button{color:#c3cdde}
+  .bt-item.pivot .seg button + button{border-left-color:rgba(255,255,255,.2)}
+
+  .health{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .health .hcard{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;text-align:center}
+  .health .hcard .hnum{font-size:30px;font-weight:800;line-height:1}
+  .health .hcard .hlab{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#b9c4d6;margin-top:6px}
+  .health .hcard .htag{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-top:8px;padding:2px 9px;border-radius:999px;display:inline-block}
+
+  /* GAPS */
+  .gap-box{background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:24px}
+  .gap-empty{color:var(--muted);font-style:italic;font-size:14px}
+  .gap-group{margin-bottom:18px}
+  .gap-group:last-child{margin-bottom:0}
+  .gap-group h4{margin:0 0 8px;font-size:14px;color:var(--navy);font-weight:800;display:flex;align-items:center;gap:8px}
+  .gap-group h4 .pill{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:999px;background:var(--cream);color:var(--muted)}
+  .gap-list{list-style:none;margin:0;padding:0}
+  .gap-list li{padding:7px 0 7px 16px;border-left:2px solid var(--orange);margin-bottom:7px;font-size:14px;background:linear-gradient(90deg,rgba(232,93,38,.05),transparent);border-radius:0 6px 6px 0}
+  .gap-list li .gmark{font-weight:800;margin-right:6px}
+  .gmark.no{color:var(--red)}
+  .gmark.part{color:var(--amber)}
+
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .btn{border:none;border-radius:10px;padding:12px 22px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;letter-spacing:.02em}
+  .btn-primary{background:var(--orange);color:#fff}
+  .btn-primary:hover{background:#d24f1c}
+  .btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+  .btn-ghost:hover{background:var(--navy);color:#fff}
+  .copied{color:var(--green);font-weight:700;font-size:13px;align-self:center;opacity:0;transition:opacity .2s}
+  .copied.show{opacity:1}
+
+  footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;text-align:center}
+  footer strong{color:var(--navy)}
+
+  @media(max-width:640px){
+    h1{font-size:30px}
+    .bowtie-grid{grid-template-columns:1fr}
+    .health{grid-template-columns:1fr}
+    .crit{flex-direction:column;align-items:flex-start;gap:8px}
+    .card-head{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+<div class="top-bar"></div>
+<div class="wrap">
+
+  <div class="hero">
+    <p class="eyebrow">Level Up Creators · MRR Method</p>
+    <h1>MRR Method Self-Audit</h1>
+    <p class="lede">Score your business honestly against the 5 Clarity Anchors and the Bowtie funnel. As you rate each item, your live scorecard and priority gaps update below.</p>
+    <p class="sub">Rate each item: <b>Yes</b> (in place & documented) · <b>Partial</b> (started, not finished) · <b>No</b> (not yet).</p>
+  </div>
+
+  <!-- LIVE SCORE PANEL -->
+  <div class="scorepanel">
+    <div class="scorepanel-top">
+      <div class="bigscore">
+        <div class="num" id="overallNum">0<small>%</small></div>
+        <div class="tag" id="overallTag">Start rating</div>
+        <div class="cap">Overall Clarity</div>
+      </div>
+      <div class="minibars" id="miniBars"></div>
+    </div>
+  </div>
+
+  <!-- ANCHORS -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-eyebrow">Part 1</span>
+    </div>
+    <h2>The 5 Clarity Anchors</h2>
+    <p class="sec-note">The foundation. Each anchor must be clear before distribution and scale can compound.</p>
+    <div id="anchors"></div>
+  </section>
+
+  <!-- BOWTIE -->
+  <section>
+    <div class="sec-head"><span class="sec-eyebrow">Part 2</span></div>
+    <h2>The Bowtie Funnel</h2>
+    <p class="sec-note">Traditional funnels stop at purchase. The bowtie expands after it — the real money is in expansion and recurrence. Rate each stage of your funnel.</p>
+    <div class="bowtie-grid" id="bowtie"></div>
+
+    <div class="health" id="health"></div>
+  </section>
+
+  <!-- GAPS -->
+  <section>
+    <div class="sec-head"><span class="sec-eyebrow">Part 3</span></div>
+    <h2>Your Priority Gaps</h2>
+    <p class="sec-note">Everything you rated Partial or No, pulled into one prioritized punch list. Start at the top.</p>
+    <div class="gap-box" id="gapBox">
+      <p class="gap-empty">Start rating the items above and your gaps will appear here.</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="copyBtn">Copy my results</button>
+      <button class="btn btn-ghost" id="resetBtn">Reset audit</button>
+      <span class="copied" id="copiedMsg">Copied to clipboard ✓</span>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Level Up Creators</strong> · MRR Method Self-Audit<br>
+    Built on Amanda Northcutt's 5 Clarity Anchors &amp; Bowtie framework.
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  // ---------- DATA ----------
+  const anchors = [
+    { key:"pos", name:"Positioning",
+      req:'I do <code>[X]</code> for <code>[Y]</code> so that <code>[Z]</code>',
+      items:[
+        "I can state clearly WHAT I do",
+        "I can name exactly WHO I serve",
+        "I can articulate the outcome (SO THAT) they get",
+        "I own a named problem in my market",
+        "Positioning validated with 5+ real prospects (VOC)"
+      ]},
+    { key:"icp", name:"ICP (Ideal Client Profile)",
+      req:"Demographics + Psychographics + Carrot + Stick",
+      items:[
+        "Demographics defined (revenue, size, stage)",
+        "Psychographics defined (mindset, behaviors)",
+        "Carrot defined (the outcome they want)",
+        "Stick defined (the cost of inaction)",
+        "10 VOC interviews completed",
+        "Buying triggers mapped (when do they buy?)"
+      ]},
+    { key:"meth", name:"Methodology",
+      req:"Named framework, documented process, your moat",
+      items:[
+        "My methodology has a name",
+        "The process is documented step-by-step",
+        "Backed by research or proof",
+        "Practitioner proof / track record",
+        "3 case studies (Before / Method / After / Result)",
+        "Certification or licensing path designed"
+      ]},
+    { key:"ladder", name:"Product Ladder",
+      req:"Entry ($1K–$10K) → Core ($15K–$50K) → Premium ($50K+)",
+      items:[
+        "Entry offer defined ($1K–$10K)",
+        "Core offer defined ($15K–$50K)",
+        "Premium tier defined ($50K+)",
+        "Entry → Core transition path documented",
+        "Core → Premium transition path documented",
+        "VRIN + HEARR scorecard run per offer"
+      ]},
+    { key:"acq", name:"Client Acquisition",
+      req:"Documented bowtie funnel (TOFU → BOFU → Expansion → Referrals)",
+      items:[
+        "Website / home base live",
+        "Lead magnet in place",
+        "Newsletter or email nurture running",
+        "Documented sales process",
+        "Referral system documented",
+        "Consistent content / speaking / podcast distribution"
+      ]}
+  ];
+
+  const bowtie = {
+    left:[
+      {key:"tofu", name:"TOFU — Awareness", desc:"How strangers first find you"},
+      {key:"mofu", name:"MOFU — Consideration", desc:"Lead magnet, nurture, warming up"},
+      {key:"bofu", name:"BOFU — Decision", desc:"Sales process, proposals, close"}
+    ],
+    pivot:{key:"pivot", name:"★ First Purchase — The Pivot", desc:"Entry offers that convert acquisition into revenue"},
+    right:[
+      {key:"onb", name:"Onboarding", desc:"Set new clients up for success"},
+      {key:"ong", name:"Ongoing Value", desc:"Continued delivery & retention"},
+      {key:"ups", name:"Upsells & Cross-Sells", desc:"Expand the relationship"},
+      {key:"ref", name:"Referrals", desc:"Warm handoffs that skip the funnel"}
+    ]
+  };
+
+  const VAL = {yes:1, part:0.5, no:0};
+  const state = {}; // id -> 'yes'|'part'|'no'
+
+  // ---------- HELPERS ----------
+  function tagFor(pct){
+    if(pct>=85) return {t:"Strong", c:"var(--green)"};
+    if(pct>=70) return {t:"Good", c:"var(--steel)"};
+    if(pct>=50) return {t:"Gap", c:"var(--amber)"};
+    return {t:"Needs Work", c:"var(--red)"};
+  }
+  function segHtml(id){
+    return '<div class="seg" data-id="'+id+'">'
+      + '<button data-v="yes">Yes</button>'
+      + '<button data-v="part">Partial</button>'
+      + '<button data-v="no">No</button>'
+      + '</div>';
+  }
+
+  // ---------- RENDER ANCHORS ----------
+  const anchorsEl = document.getElementById('anchors');
+  anchors.forEach((a,i)=>{
+    let crit = a.items.map((label,j)=>{
+      const id = a.key+"_"+j;
+      return '<div class="crit"><div class="crit-label">'+label+'</div>'+segHtml(id)+'</div>';
+    }).join('');
+    anchorsEl.insertAdjacentHTML('beforeend',
+      '<div class="card" data-anchor="'+a.key+'">'
+      + '<div class="card-head">'
+      +   '<div class="num-circle">'+(i+1)+'</div>'
+      +   '<div class="card-title"><h3>'+a.name+'</h3><p class="req">Requirement: '+a.req+'</p></div>'
+      +   '<div class="card-score"><div class="cs-num" id="cs_'+a.key+'">–</div><span class="cs-tag" id="ct_'+a.key+'"></span></div>'
+      + '</div>'
+      + '<div class="criteria">'+crit+'</div>'
+      + '</div>');
+  });
+
+  // ---------- RENDER BOWTIE ----------
+  const btEl = document.getElementById('bowtie');
+  function btItem(o, pivot){
+    return '<div class="bt-item'+(pivot?' pivot':'')+'">'
+      + '<div class="bt-top"><span class="bt-name">'+o.name+'</span></div>'
+      + '<div class="bt-desc">'+o.desc+'</div>'
+      + segHtml("bt_"+o.key)
+      + '</div>';
+  }
+  let leftHtml = '<div class="bt-col"><h4>◀ Left side · Acquisition</h4><p class="cap">Nurture strangers into buyers.</p>'
+    + bowtie.left.map(o=>btItem(o,false)).join('') + '</div>';
+  let rightHtml = '<div class="bt-col"><h4>Right side · Expansion ▶</h4><p class="cap">Where recurring revenue actually lives.</p>'
+    + bowtie.right.map(o=>btItem(o,false)).join('') + '</div>';
+  let pivotHtml = '<div class="bt-pivot">'+btItem(bowtie.pivot,true)+'</div>';
+  btEl.innerHTML = leftHtml + rightHtml + pivotHtml;
+
+  // ---------- MINI BARS ----------
+  const miniEl = document.getElementById('miniBars');
+  anchors.forEach(a=>{
+    miniEl.insertAdjacentHTML('beforeend',
+      '<div class="mrow"><span class="mlabel">'+a.name.split(' (')[0]+'</span>'
+      + '<span class="mtrack"><span class="mfill" id="mf_'+a.key+'"></span></span>'
+      + '<span class="mval" id="mv_'+a.key+'">–</span></div>');
+  });
+
+  // ---------- INTERACTION ----------
+  document.body.addEventListener('click', function(e){
+    const btn = e.target.closest('.seg button');
+    if(!btn) return;
+    const seg = btn.parentElement;
+    const id = seg.dataset.id;
+    const v = btn.dataset.v;
+    state[id] = v;
+    // paint segment
+    [...seg.children].forEach(b=>b.className='');
+    btn.classList.add(v==='yes'?'on-yes':v==='part'?'on-part':'on-no');
+    recompute();
+  });
+
+  // ---------- COMPUTE ----------
+  function anchorScore(a){
+    let got=0, max=0, any=false;
+    a.items.forEach((_,j)=>{
+      const id=a.key+"_"+j;
+      if(state[id]!==undefined){any=true; got+=VAL[state[id]];}
+      max+=1;
+    });
+    return {pct: any? Math.round(got/max*100):null, any};
+  }
+  function groupScore(list){
+    let got=0,max=0,any=false;
+    list.forEach(o=>{
+      const id="bt_"+o.key;
+      if(state[id]!==undefined){any=true; got+=VAL[state[id]];}
+      max+=1;
+    });
+    return max? Math.round(got/max*100):0;
+  }
+
+  function recompute(){
+    // anchors
+    let sum=0, counted=0;
+    anchors.forEach(a=>{
+      const s=anchorScore(a);
+      const csNum=document.getElementById('cs_'+a.key);
+      const csTag=document.getElementById('ct_'+a.key);
+      const mf=document.getElementById('mf_'+a.key);
+      const mv=document.getElementById('mv_'+a.key);
+      if(s.pct===null){
+        csNum.textContent='–'; csTag.textContent=''; csTag.style.background='transparent';
+        mf.style.width='0'; mv.textContent='–';
+      }else{
+        const tg=tagFor(s.pct);
+        csNum.textContent=s.pct+'%';
+        csTag.textContent=tg.t; csTag.style.background=tg.c; csTag.style.color='#fff';
+        mf.style.width=s.pct+'%'; mf.style.background=tg.c;
+        mv.textContent=s.pct+'%';
+        sum+=s.pct; counted++;
+      }
+    });
+    // overall
+    const overall = counted? Math.round(sum/anchors.length):0;
+    const oNum=document.getElementById('overallNum');
+    const oTag=document.getElementById('overallTag');
+    oNum.innerHTML = (counted? overall:0)+'<small>%</small>';
+    if(counted){
+      const tg=tagFor(overall);
+      oTag.textContent=tg.t; oTag.style.background=tg.c; oTag.style.color='#fff';
+    } else { oTag.textContent='Start rating'; oTag.style.background='rgba(255,255,255,.15)'; oTag.style.color='#fff'; }
+
+    // bowtie health
+    const L=groupScore(bowtie.left);
+    const P=groupScore([bowtie.pivot]);
+    const R=groupScore(bowtie.right);
+    renderHealth(L,P,R);
+
+    renderGaps();
+  }
+
+  function renderHealth(L,P,R){
+    const el=document.getElementById('health');
+    const data=[
+      {lab:"Left · Acquisition", v:L},
+      {lab:"Pivot · First Purchase", v:P},
+      {lab:"Right · Expansion", v:R}
+    ];
+    el.innerHTML = data.map(d=>{
+      const tg=tagFor(d.v);
+      return '<div class="hcard"><div class="hnum">'+d.v+'%</div>'
+        +'<div class="hlab">'+d.lab+'</div>'
+        +'<span class="htag" style="background:'+tg.c+';color:#fff">'+tg.t+'</span></div>';
+    }).join('');
+  }
+
+  // ---------- GAPS ----------
+  function renderGaps(){
+    const box=document.getElementById('gapBox');
+    const groups=[];
+    anchors.forEach(a=>{
+      const gaps=[];
+      a.items.forEach((label,j)=>{
+        const v=state[a.key+"_"+j];
+        if(v==='no'||v==='part') gaps.push({label, v});
+      });
+      if(gaps.length) groups.push({name:a.name, gaps});
+    });
+    // bowtie gaps
+    const btGaps=[];
+    [...bowtie.left,bowtie.pivot,...bowtie.right].forEach(o=>{
+      const v=state["bt_"+o.key];
+      if(v==='no'||v==='part') btGaps.push({label:o.name.replace('★ ',''), v});
+    });
+    if(btGaps.length) groups.push({name:"Bowtie Funnel", gaps:btGaps});
+
+    if(!groups.length){
+      const anyRated=Object.keys(state).length>0;
+      box.innerHTML='<p class="gap-empty">'+(anyRated
+        ? "No gaps flagged yet — everything rated is in place. Keep going through the rest."
+        : "Start rating the items above and your gaps will appear here.")+'</p>';
+      return;
+    }
+    // sort each group: No before Partial
+    box.innerHTML = groups.map(g=>{
+      g.gaps.sort((a,b)=> (a.v==='no'?0:1)-(b.v==='no'?0:1));
+      const items=g.gaps.map(x=>{
+        const mark = x.v==='no'? '<span class="gmark no">✕</span>' : '<span class="gmark part">◐</span>';
+        const tag = x.v==='no'? '' : ' <span style="color:var(--amber);font-size:12px;font-weight:700">(in progress)</span>';
+        return '<li>'+mark+x.label+tag+'</li>';
+      }).join('');
+      return '<div class="gap-group"><h4>'+g.name+' <span class="pill">'+g.gaps.length+'</span></h4><ul class="gap-list">'+items+'</ul></div>';
+    }).join('');
+  }
+
+  // ---------- COPY ----------
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    let out="MRR METHOD SELF-AUDIT — RESULTS\n(Level Up Creators)\n\n";
+    let sum=0;
+    out+="THE 5 CLARITY ANCHORS\n";
+    anchors.forEach(a=>{
+      const s=anchorScore(a);
+      const p = s.pct===null? 0 : s.pct; sum+=p;
+      out+="  "+a.name+": "+(s.pct===null?"not rated":p+"% ("+tagFor(p).t+")")+"\n";
+    });
+    out+="  OVERALL CLARITY: "+Math.round(sum/anchors.length)+"%\n\n";
+    out+="BOWTIE HEALTH\n";
+    out+="  Left / Acquisition: "+groupScore(bowtie.left)+"%\n";
+    out+="  Pivot / First Purchase: "+groupScore([bowtie.pivot])+"%\n";
+    out+="  Right / Expansion: "+groupScore(bowtie.right)+"%\n\n";
+    out+="PRIORITY GAPS\n";
+    let gapLines=[];
+    anchors.forEach(a=>{
+      a.items.forEach((label,j)=>{
+        const v=state[a.key+"_"+j];
+        if(v==='no') gapLines.push("  [ ] "+a.name+": "+label);
+        else if(v==='part') gapLines.push("  [~] "+a.name+": "+label+" (in progress)");
+      });
+    });
+    [...bowtie.left,bowtie.pivot,...bowtie.right].forEach(o=>{
+      const v=state["bt_"+o.key];
+      if(v==='no') gapLines.push("  [ ] Bowtie: "+o.name.replace('★ ',''));
+      else if(v==='part') gapLines.push("  [~] Bowtie: "+o.name.replace('★ ','')+" (in progress)");
+    });
+    out+= gapLines.length? gapLines.join("\n") : "  None flagged.";
+
+    const done=()=>{const m=document.getElementById('copiedMsg');m.classList.add('show');setTimeout(()=>m.classList.remove('show'),1800);};
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(out).then(done).catch(()=>fallbackCopy(out,done));
+    } else fallbackCopy(out,done);
+  });
+  function fallbackCopy(text,cb){
+    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);cb();
+  }
+
+  // ---------- RESET ----------
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    for(const k in state) delete state[k];
+    document.querySelectorAll('.seg button').forEach(b=>b.className='');
+    recompute();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  recompute();
+})();
+</script>
+</body>
+</html>
